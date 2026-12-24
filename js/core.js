@@ -4,6 +4,16 @@
   const boardCanvas = document.getElementById('board');
   const ctx = boardCanvas.getContext('2d');
 
+  // Strich-Icon aus dem Symbolblatt in index.html
+  function iconSvg(name) {
+    return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+  }
+
+  // Schraffur fuer Land, in buildBoardBackground() (input.js) passend zu CELL gebaut
+  const LAND_COLOR = '#357f62', LAND_HATCH = '#4d9f7d';
+  const RIVAL_COLOR = '#4274bd', RIVAL_HATCH = '#5f92da';
+  let landPattern = null, rivalPattern = null;
+
   const EMPTY = 0, TERRITORY = 1, TRAIL = 2, BLOCK = 3, PIT = 4;
   // Nur im 2-Spieler-Versus: Flaeche und Linie des Gegners
   const RIVAL_TERRITORY = 5, RIVAL_TRAIL = 6;

@@ -41,7 +41,7 @@
       ensureAudio();
       // Im Hauptmenue startet der Knopf direkt, sonst erst Ton freischalten
       if (!modeSelectOpen) {
-        document.getElementById('startBtn').textContent = '▶ Let\'s go!';
+        document.getElementById('startBtn').textContent = 'Let\'s go!';
         return;
       }
     }
@@ -174,14 +174,31 @@
     e.preventDefault();
   }, {passive: false});
 
+  // Diagonale Schraffur, eine Zelle gross und nahtlos kachelbar
+  function buildHatchPattern(base, line, mirrored) {
+    const hc = document.createElement('canvas');
+    hc.width = CELL; hc.height = CELL;
+    const hctx = hc.getContext('2d');
+    hctx.fillStyle = base;
+    hctx.fillRect(0, 0, CELL, CELL);
+    if (mirrored) { hctx.translate(CELL, 0); hctx.scale(-1, 1); }
+    hctx.strokeStyle = line;
+    hctx.lineWidth = Math.max(1, CELL * 0.055);
+    for (let k = 0; k <= 4; k++) {
+      const d = k * CELL / 2;
+      hctx.beginPath(); hctx.moveTo(d + CELL, -CELL); hctx.lineTo(d - 2 * CELL, 2 * CELL); hctx.stroke();
+    }
+    return ctx.createPattern(hc, 'repeat');
+  }
+
   function buildBoardBackground() {
     if (!boardCanvas.width || !boardCanvas.height) return;
     const w = boardCanvas.width, h = boardCanvas.height;
 
     const vg = ctx.createRadialGradient(w/2, h*0.42, Math.min(w,h)*0.08, w/2, h*0.5, Math.max(w,h)*0.62);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(0.6, 'rgba(0,0,0,0.25)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.8)');
+    vg.addColorStop(0.6, 'rgba(6,18,32,0.12)');
+    vg.addColorStop(1, 'rgba(6,18,32,0.5)');
     bgVignette = vg;
 
     const tile = 64;
@@ -197,29 +214,32 @@
     nctx.putImageData(imgData, 0, 0);
     bgNoisePattern = ctx.createPattern(nc, 'repeat');
 
-    // Tiefenschicht als Kachel: grobes Gitter (3 Zellen Raster) plus Staubpartikel.
+    // Tiefenschicht als Kachel: grobes Gitter (3 Zellen Raster) plus Vermessungskreuze.
     // Als Pattern gebaut, damit das Wiederholen beim Verschieben gratis ist.
     const pTile = Math.max(48, Math.round(CELL * 6));
     const pc = document.createElement('canvas');
     pc.width = pTile; pc.height = pTile;
     const pctx = pc.getContext('2d');
-    pctx.strokeStyle = 'rgba(127,224,160,0.055)';
+    pctx.strokeStyle = 'rgba(169,193,208,0.07)';
     pctx.lineWidth = 1;
     for (let i = 0; i < 2; i++) {
       const o = Math.round(i * pTile / 2) + 0.5;
       pctx.beginPath(); pctx.moveTo(o, 0); pctx.lineTo(o, pTile); pctx.stroke();
       pctx.beginPath(); pctx.moveTo(0, o); pctx.lineTo(pTile, o); pctx.stroke();
     }
-    for (let i = 0; i < 7; i++) {
-      const mx = Math.random() * pTile, my = Math.random() * pTile;
-      const rad = CELL * (0.04 + Math.random() * 0.07);
-      const mg = pctx.createRadialGradient(mx, my, 0, mx, my, rad * 3);
-      mg.addColorStop(0, 'rgba(160,235,190,' + (0.10 + Math.random() * 0.12) + ')');
-      mg.addColorStop(1, 'rgba(160,235,190,0)');
-      pctx.fillStyle = mg;
-      pctx.beginPath(); pctx.arc(mx, my, rad * 3, 0, Math.PI * 2); pctx.fill();
+    pctx.strokeStyle = 'rgba(169,193,208,0.22)';
+    const arm = Math.max(3, CELL * 0.16);
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+      const mx = Math.round((i + 0.5) * pTile / 2) + 0.5, my = Math.round((j + 0.5) * pTile / 2) + 0.5;
+      pctx.beginPath();
+      pctx.moveTo(mx - arm, my); pctx.lineTo(mx + arm, my);
+      pctx.moveTo(mx, my - arm); pctx.lineTo(mx, my + arm);
+      pctx.stroke();
     }
     bgParallaxPattern = ctx.createPattern(pc, 'repeat');
+
+    landPattern = buildHatchPattern(LAND_COLOR, LAND_HATCH, false);
+    rivalPattern = buildHatchPattern(RIVAL_COLOR, RIVAL_HATCH, true);
   }
 
   function resize() {

@@ -26,9 +26,9 @@ function drawBoard(now, gr, gg, gb, gridAlpha, playerT) {
         if (v === BLOCK) {
           const mover = movingBlocks.find(m => m.r === r && m.c === c);
           if (mover) {
-            ctx.fillStyle = '#4a4634';
+            ctx.fillStyle = '#6b5a2e';
             ctx.fillRect(c*CELL, r*CELL, CELL, CELL);
-            ctx.fillStyle = '#5e5a3f';
+            ctx.fillStyle = '#87713a';
             ctx.fillRect(c*CELL+2, r*CELL+2, CELL-4, CELL-4);
             ctx.strokeStyle = 'rgba(255,210,63,0.55)';
             ctx.lineWidth = Math.max(1, CELL * 0.06);
@@ -47,9 +47,9 @@ function drawBoard(now, gr, gg, gb, gridAlpha, playerT) {
             ctx.restore();
             continue;
           }
-          ctx.fillStyle = '#3a4238';
+          ctx.fillStyle = '#50667a';
           ctx.fillRect(c*CELL, r*CELL, CELL, CELL);
-          ctx.fillStyle = '#4c5749';
+          ctx.fillStyle = '#71889b';
           ctx.fillRect(c*CELL+2, r*CELL+2, CELL-4, CELL-4);
           ctx.fillStyle = 'rgba(255,255,255,0.10)';
           ctx.fillRect(c*CELL+2, r*CELL+2, CELL-4, 3);
@@ -59,7 +59,7 @@ function drawBoard(now, gr, gg, gb, gridAlpha, playerT) {
           continue;
         }
         if (v === PIT) {
-          ctx.fillStyle = '#05070a';
+          ctx.fillStyle = '#060d15';
           ctx.fillRect(c*CELL, r*CELL, CELL, CELL);
           const pg = ctx.createRadialGradient(
             c*CELL+CELL/2, r*CELL+CELL/2, CELL*0.1,
@@ -80,25 +80,16 @@ function drawBoard(now, gr, gg, gb, gridAlpha, playerT) {
               const t = ga / 220, k = 1.7;
               const s = 1 + (k + 1) * Math.pow(t - 1, 3) + k * Math.pow(t - 1, 2);
               const h = CELL * s / 2;
-              ctx.fillStyle = '#2f8f5c';
+              ctx.fillStyle = LAND_COLOR;
               ctx.fillRect(c*CELL + CELL/2 - h, r*CELL + CELL/2 - h, h * 2, h * 2);
               continue;
             }
           }
-          ctx.fillStyle = '#2f8f5c';
+          ctx.fillStyle = landPattern || LAND_COLOR;
           ctx.fillRect(c*CELL, r*CELL, CELL, CELL);
-          ctx.fillStyle = 'rgba(255,255,255,0.08)';
-          ctx.fillRect(c*CELL, r*CELL, CELL, 2);
-          // Tiefe: Kante nach unten, wo die Flaeche endet
-          if (r + 1 >= ROWS || grid[r + 1][c] !== TERRITORY) {
-            ctx.fillStyle = 'rgba(0,0,0,0.28)';
-            ctx.fillRect(c*CELL, (r+1)*CELL - Math.max(2, CELL * 0.12), CELL, Math.max(2, CELL * 0.12));
-          }
         } else if (v === RIVAL_TERRITORY) {
-          ctx.fillStyle = '#2f5f9f';
+          ctx.fillStyle = rivalPattern || RIVAL_COLOR;
           ctx.fillRect(c*CELL, r*CELL, CELL, CELL);
-          ctx.fillStyle = 'rgba(255,255,255,0.08)';
-          ctx.fillRect(c*CELL, r*CELL, CELL, 2);
         } else if (v === RIVAL_TRAIL) {
           ctx.save();
           ctx.shadowColor = '#6fb4ff';
@@ -141,12 +132,50 @@ function drawBoard(now, gr, gg, gb, gridAlpha, playerT) {
       }
     }
 
+    drawLandBorder(TERRITORY, '#dce8ee', growCells, now);
+    if (versusRender) drawLandBorder(RIVAL_TERRITORY, '#bcd6ff', growCells, now);
+
     for (const f of flashCells) {
       const t = (now - f.time - (f.delay || 0)) / 400;
       if (t < 0) continue;
       ctx.fillStyle = 'rgba(255,255,255,' + (0.5 * (1 - t)) + ')';
       ctx.fillRect(f.c*CELL, f.r*CELL, CELL, CELL);
     }
+}
+
+// Parzellengrenze: helle Linie rund um eine Flaeche, Grenzstein an jeder Ecke.
+// Zellen, deren Eroberungswelle noch laeuft, zaehlen noch nicht dazu.
+function drawLandBorder(kind, color, growCells, now) {
+    const isLand = (r, c) => {
+      if (grid[r][c] !== kind) return false;
+      const f = growCells.get(r * COLS + c);
+      return !f || now - f.time - f.delay >= 220;
+    };
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(1.5, CELL * 0.07);
+    ctx.beginPath();
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const here = isLand(r, c);
+        if (c + 1 < COLS && here !== isLand(r, c + 1)) { ctx.moveTo((c+1)*CELL, r*CELL); ctx.lineTo((c+1)*CELL, (r+1)*CELL); }
+        if (r + 1 < ROWS && here !== isLand(r + 1, c)) { ctx.moveTo(c*CELL, (r+1)*CELL); ctx.lineTo((c+1)*CELL, (r+1)*CELL); }
+      }
+    }
+    ctx.stroke();
+    const rad = Math.max(2, CELL * 0.11);
+    ctx.fillStyle = '#12293f';
+    ctx.beginPath();
+    for (let r = 1; r < ROWS; r++) {
+      for (let c = 1; c < COLS; c++) {
+        const a = isLand(r - 1, c - 1), b = isLand(r - 1, c), d = isLand(r, c - 1), e = isLand(r, c);
+        // Gerade Kante oder Flaeche: kein Stein
+        if ((a === b && d === e) || (a === d && b === e)) continue;
+        ctx.moveTo(c*CELL + rad, r*CELL);
+        ctx.arc(c*CELL, r*CELL, rad, 0, Math.PI * 2);
+      }
+    }
+    ctx.fill();
+    ctx.stroke();
 }
 
 // Energiewellen, Popups, Bonusrahmen, Roulette, Feuerwerk und Funken.
@@ -181,7 +210,7 @@ function drawWorldEffects(now) {
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.fillStyle = '#ffd23f';
-      ctx.font = '700 ' + Math.floor(CELL * 0.55) + 'px "Space Grotesk", -apple-system, sans-serif';
+      ctx.font = '700 ' + Math.floor(CELL * 0.55) + 'px "Barlow", -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.strokeStyle = 'rgba(0,0,0,0.6)';
@@ -208,7 +237,7 @@ function drawWorldEffects(now) {
       ctx.scale(bounce, bounce);
 
       const size = Math.floor(CELL * (0.5 + Math.min(p.combo, 8) * 0.045));
-      ctx.font = '800 ' + size + 'px Orbitron, "Space Grotesk", sans-serif';
+      ctx.font = '800 ' + size + 'px "Barlow Condensed", "Barlow", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
@@ -218,9 +247,9 @@ function drawWorldEffects(now) {
 
       ctx.strokeStyle = 'rgba(30,10,0,0.75)';
       ctx.lineWidth = 4;
-      ctx.strokeText('🔥 COMBO ×' + p.mult.toFixed(1), 0, 0);
+      ctx.strokeText('Combo ×' + p.mult.toFixed(1), 0, 0);
       ctx.fillStyle = grad;
-      ctx.fillText('🔥 COMBO ×' + p.mult.toFixed(1), 0, 0);
+      ctx.fillText('Combo ×' + p.mult.toFixed(1), 0, 0);
       ctx.restore();
     }
 
@@ -235,7 +264,7 @@ function drawWorldEffects(now) {
       ctx.globalAlpha = alpha;
       ctx.translate(mx, my);
       ctx.scale(bounce, bounce);
-      ctx.font = '800 ' + Math.floor(CELL * 0.5) + 'px Orbitron, "Space Grotesk", sans-serif';
+      ctx.font = '800 ' + Math.floor(CELL * 0.5) + 'px "Barlow Condensed", "Barlow", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.strokeStyle = 'rgba(0,0,0,0.6)';
@@ -257,7 +286,7 @@ function drawWorldEffects(now) {
         ctx.strokeRect(b.c*CELL+2, b.r*CELL+2, CELL-4, CELL-4);
       }
       const first = bonusCells[0];
-      ctx.font = '700 ' + Math.floor(CELL * 0.5) + 'px "Space Grotesk", -apple-system, sans-serif';
+      ctx.font = '700 ' + Math.floor(CELL * 0.5) + 'px "Barlow", -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = 'rgba(255,226,120,' + (0.5 + pulse * 0.5) + ')';
@@ -288,7 +317,7 @@ function drawWorldEffects(now) {
         ctx.strokeStyle = 'rgba(255,255,255,0.6)';
         ctx.lineWidth = Math.max(1.5, CELL * 0.05);
         ctx.stroke();
-        ctx.font = '700 ' + Math.floor(CELL * 0.4) + 'px "Space Grotesk", -apple-system, sans-serif';
+        ctx.font = '700 ' + Math.floor(CELL * 0.4) + 'px "Barlow", -apple-system, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = '#101414';
@@ -306,7 +335,7 @@ function drawWorldEffects(now) {
         ctx.globalAlpha = alpha;
         ctx.translate(rx, ry);
         ctx.scale(bounce, bounce);
-        ctx.font = '800 ' + Math.floor(CELL * 0.42) + 'px Orbitron, "Space Grotesk", sans-serif';
+        ctx.font = '800 ' + Math.floor(CELL * 0.42) + 'px "Barlow Condensed", "Barlow", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.strokeStyle = 'rgba(0,0,0,0.65)';
@@ -413,7 +442,7 @@ function drawWorldObjects(now) {
       ctx.fill();
       ctx.globalAlpha = 1;
       ctx.fillStyle = '#101414';
-      ctx.font = '700 ' + Math.floor(CELL * 0.4) + 'px "Space Grotesk", -apple-system, sans-serif';
+      ctx.font = '700 ' + Math.floor(CELL * 0.4) + 'px "Barlow", -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(MYSTERY_SYMBOL, 0, 1);
@@ -421,7 +450,7 @@ function drawWorldObjects(now) {
     }
 
     // Bananenschalen
-    ctx.font = Math.floor(CELL * 0.6) + 'px "Space Grotesk", -apple-system, sans-serif';
+    ctx.font = Math.floor(CELL * 0.6) + 'px "Barlow", -apple-system, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (const b of bananaPeels) ctx.fillText('🍌', b.c * CELL + CELL / 2, b.r * CELL + CELL / 2 + 1);
@@ -439,7 +468,7 @@ function drawWorldObjects(now) {
       ctx.arc(cx, cy, CELL * (0.4 + 0.12 * pulse), 0, Math.PI * 2);
       ctx.stroke();
       ctx.globalAlpha = armed ? 1 : 0.5;
-      ctx.font = Math.floor(CELL * 0.6) + 'px "Space Grotesk", -apple-system, sans-serif';
+      ctx.font = Math.floor(CELL * 0.6) + 'px "Barlow", -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('💣', cx, cy + 1);
@@ -460,7 +489,7 @@ function drawWorldObjects(now) {
       ctx.arc(cx, cy, CELL * (0.35 + ring * 1.1), 0, Math.PI * 2);
       ctx.stroke();
       ctx.globalAlpha = Math.min(1, left * 3);
-      ctx.font = Math.floor(CELL * 0.6) + 'px "Space Grotesk", -apple-system, sans-serif';
+      ctx.font = Math.floor(CELL * 0.6) + 'px "Barlow", -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('🪨', cx, cy + 1);

@@ -74,7 +74,7 @@
       hint: () => (IS_TOUCH
         ? 'Swipe anywhere on the board to steer - the arrow buttons work too. '
         : 'Steer with the arrow keys or the buttons below. ')
-        + 'Walk into the open field, draw a line, and come back to the green border to enclose the area.',
+        + 'Walk into the open field, draw a line, and come back to your green land to enclose the area.',
       setup: () => {},
       done: () => tutorialFlags.captured
     },
@@ -131,13 +131,13 @@
       done: () => tutorialFlags.selfShot
     },
     {
-      hint: () => 'Gadget one, the ' + GADGETS.hook.label + ' ' + GADGETS.hook.icon + ': press the blue button (or Shift). '
+      hint: () => 'Gadget one, the ' + GADGETS.hook.label + ': press the blue button (or Shift). '
         + GADGETS.hook.desc + ' It stops at pillars and walls.',
       setup: () => { tutorialUseGadget('hook'); setCells([[7,9],[8,9],[9,9]], BLOCK); },
       done: () => tutorialFlags.hookUsed
     },
     {
-      hint: () => 'Gadget two, the ' + GADGETS.smoke.label + ' ' + GADGETS.smoke.icon + ': same button. '
+      hint: () => 'Gadget two, the ' + GADGETS.smoke.label + ': same button. '
         + GADGETS.smoke.desc + ' Guards lose your trail while it lasts. Pick your favourite before each run.',
       setup: () => { tutorialUseGadget('smoke'); tutorialSpawnAt(7, 10, 'hunter'); },
       done: () => tutorialFlags.smokeUsed
@@ -244,7 +244,7 @@
     updateStats();
     updateActionButtonsUI();
     openModeSelect();
-    document.getElementById('overlayTitle').textContent = '🎓 Tutorial complete';
+    document.getElementById('overlayTitle').textContent = 'Tutorial complete';
   }
 
   // Nach einem Fehltritt im Tutorial: nur die Etappe neu aufbauen, kein Leben weg.
@@ -271,7 +271,7 @@
     if (!tutorialStageDoneAt) {
       if (stage.done()) {
         tutorialStageDoneAt = now;
-        showTutorialBar('✓ Got it!', 'Step ' + (tutorialStage + 1) + ' of ' + TUTORIAL_STAGES.length, true);
+        showTutorialBar('Got it!', 'Step ' + (tutorialStage + 1) + ' of ' + TUTORIAL_STAGES.length, true);
         sndPowerUp('shield');
       }
       return;
@@ -323,7 +323,7 @@
       });
     }
     document.getElementById('skipBtn').classList.toggle('hidden', obSteps.length <= 1);
-    document.getElementById('startBtn').textContent = (obIndex === obSteps.length - 1) ? 'Got it' : 'Next →';
+    document.getElementById('startBtn').textContent = (obIndex === obSteps.length - 1) ? 'Got it' : 'Next';
   }
   renderOnboardStep();
   // Die Erklaerkarte entfaellt - das Tutorial uebernimmt das. Der erste Tipp

@@ -76,7 +76,7 @@ function drawOverlays(now, psyloActive, sceneFilter, pcx, pcy) {
       if (now - countdownStartTime >= totalDur) {
         countdownActive = false;
       } else {
-        ctx.fillStyle = 'rgba(5,8,6,0.5)';
+        ctx.fillStyle = 'rgba(15,36,56,0.6)';
         ctx.fillRect(0, 0, vw, vh);
         const stepIdx = Math.min(COUNTDOWN_STEPS.length - 1, Math.floor(elapsed / COUNTDOWN_STEP_MS));
         const stepT = (elapsed - stepIdx * COUNTDOWN_STEP_MS) / COUNTDOWN_STEP_MS;
@@ -87,7 +87,7 @@ function drawOverlays(now, psyloActive, sceneFilter, pcx, pcy) {
         ctx.globalAlpha = alpha;
         ctx.translate(vw / 2, vh / 2);
         ctx.scale(scale, scale);
-        ctx.font = "800 " + Math.floor(CELL * 2.2) + "px 'Orbitron', sans-serif";
+        ctx.font = "800 " + Math.floor(CELL * 3) + "px 'Barlow Condensed', sans-serif";
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         const glowColor = label === 'GO!' ? '#7fe0a0' : '#ffd23f';

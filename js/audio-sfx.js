@@ -167,7 +167,7 @@
       musicGain.gain.setValueAtTime(muted ? 0 : volumes.music, audioCtx.currentTime);
     }
     const btn = document.getElementById('musicBtn');
-    if (btn) btn.textContent = muted ? '🔇' : '🔊';
+    if (btn) btn.innerHTML = iconSvg(muted ? 'mute' : 'sound');
   }
 
   function setVolume(kind, v) {

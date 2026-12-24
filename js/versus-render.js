@@ -10,8 +10,8 @@
   let vsRival = null;
   let vsSaved = null;       // waehrend des Matches ueberschriebene Einstellungen
   let vsHud = {};
-  const VS_STAT_LABELS = ['YOU', 'RIVAL', 'TIME', 'MATCHES']; // statt Leben: Stand der Serie
-  const VS_COOP_LABELS = ['TEAM', 'GOAL', 'TIME', 'LIVES'];
+  const VS_STAT_LABELS = ['You', 'Rival', 'Time', 'Matches']; // statt Leben: Stand der Serie
+  const VS_COOP_LABELS = ['Team', 'Goal', 'Time', 'Lives'];
 
   function vsEnterRender() {
     if (!vsSaved) {
@@ -262,10 +262,10 @@
     if (!vsState) {
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.fillStyle = '#0d1410';
+      ctx.fillStyle = '#12293f';
       ctx.fillRect(0, 0, boardCanvas.width, boardCanvas.height);
       ctx.fillStyle = '#7fe0a0';
-      ctx.font = '600 ' + Math.round(CELL * 0.7) + 'px "Space Grotesk", sans-serif';
+      ctx.font = '600 ' + Math.round(CELL * 0.7) + 'px "Barlow", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('Waiting for host...', boardCanvas.width / 2, boardCanvas.height / 2);
@@ -319,7 +319,7 @@
     const mx = (prevPx + (px - prevPx) * pt) * CELL + CELL / 2;
     const my = (prevPy + (py - prevPy) * pt) * CELL + CELL / 2;
     ctx.save();
-    ctx.font = '700 ' + Math.max(9, Math.round(CELL * 0.34)) + 'px "Space Grotesk", sans-serif';
+    ctx.font = '700 ' + Math.max(9, Math.round(CELL * 0.34)) + 'px "Barlow", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineWidth = 3;
@@ -353,7 +353,7 @@
     ctx.beginPath();
     ctx.arc(x, y, CELL * 0.62, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2);
     ctx.stroke();
-    ctx.font = Math.floor(CELL * 0.42) + 'px "Space Grotesk", -apple-system, sans-serif';
+    ctx.font = Math.floor(CELL * 0.42) + 'px "Barlow", -apple-system, sans-serif';
     for (let k = 0; k < 3; k++) {
       const a = now / 180 + k * Math.PI * 2 / 3;
       ctx.fillText('⭐', x + Math.cos(a) * CELL * 0.4, y - CELL * 0.45 + Math.sin(a) * CELL * 0.12);

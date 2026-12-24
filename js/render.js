@@ -13,10 +13,10 @@ function draw(now) {
     const threatTarget = Math.max(tensionNow, hunted);
     threatDisp = easeValue(threatDisp, threatTarget, dtMs, threatTarget > threatDisp ? 90 : 500);
     const gridPulse = 0.5 + 0.5 * Math.sin(now / (1500 - threatDisp * 1150));
-    const gridAlpha = 0.05 + gridPulse * 0.03 + threatDisp * (0.10 + gridPulse * 0.20);
-    const gr = Math.round(127 + 128 * threatDisp);
-    const gg = Math.round(224 - 150 * threatDisp);
-    const gb = Math.round(160 - 105 * threatDisp);
+    const gridAlpha = 0.09 + gridPulse * 0.03 + threatDisp * (0.10 + gridPulse * 0.20);
+    const gr = Math.round(160 + 95 * threatDisp);
+    const gg = Math.round(200 - 126 * threatDisp);
+    const gb = Math.round(225 - 170 * threatDisp);
 
     // PSYLO-Flags schon oben bestimmen, damit sie auch für Hintergrund und Gesicht gelten.
     const psyloActive = now < psyloUntil;
@@ -66,9 +66,9 @@ function draw(now) {
       // filter → motion contrast between layers. Lightness pulses with gridPulse.
       ctx.fillStyle = 'hsl(' + Math.round((psyloPhase * 2) % 360) + ', 90%, ' + (13 + 8 * gridPulse).toFixed(1) + '%)';
     } else {
-      ctx.fillStyle = 'rgb(' + Math.round(10 + 32 * bgT) + ',' +
-                                Math.round(15 - 7 * bgT) + ',' +
-                                Math.round(11 - 3 * bgT) + ')';
+      ctx.fillStyle = 'rgb(' + Math.round(18 + 40 * bgT) + ',' +
+                                Math.round(41 - 19 * bgT) + ',' +
+                                Math.round(63 - 27 * bgT) + ')';
     }
     ctx.fillRect(0, 0, boardCanvas.width, boardCanvas.height);
 

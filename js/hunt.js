@@ -414,7 +414,7 @@
     if (!icon) {
       icon = document.createElement('span');
       icon.id = 'huntRadarIcon';
-      icon.textContent = '📡';
+      icon.innerHTML = iconSvg('radar');
       shootBtn.insertBefore(icon, shootBtn.firstChild);
     }
     icon.style.display = hunt ? '' : 'none';
@@ -424,7 +424,7 @@
     const now = performance.now();
     const gadget = document.getElementById('btnGadget'), gSweep = document.getElementById('gadgetSweep');
     if (gadget && gSweep) {
-      if (gadget.firstChild && gadget.firstChild.nodeType === 3 && gadget.firstChild.nodeValue !== '🚨') gadget.firstChild.nodeValue = '🚨';
+      setGadgetFace('siren');
       const f = Math.max(0, Math.min(1, (huntAlarmReadyAt - now) / HUNT_ALARM_CD));
       gSweep.style.setProperty('--cd', (f * 100) + '%');
       gadget.classList.toggle('oncooldown', f > 0);

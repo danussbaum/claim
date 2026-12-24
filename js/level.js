@@ -155,7 +155,11 @@
     const pauseBtnEl = document.getElementById('pauseBtn');
     const pauseGlyphEl = document.getElementById('pauseGlyph');
     const cashReady = levelReadyToComplete && running && !gameOver;
-    if (pauseGlyphEl) pauseGlyphEl.textContent = cashReady ? '💰' : '⏸';
+    const pauseIcon = cashReady ? 'coin' : 'pause';
+    if (pauseGlyphEl && pauseGlyphEl.dataset.icon !== pauseIcon) {
+      pauseGlyphEl.dataset.icon = pauseIcon;
+      pauseGlyphEl.innerHTML = iconSvg(pauseIcon);
+    }
     if (pauseBtnEl) pauseBtnEl.classList.toggle('cashReady', cashReady);
     const comboEl = document.getElementById('comboBadge');
     if (comboEl) {
@@ -163,7 +167,7 @@
         const mult = comboMultiplier();
         comboEl.style.display = 'block';
         comboEl.className = 'comboBadgePill';
-        comboEl.textContent = '🔥 COMBO ×' + mult.toFixed(1);
+        comboEl.textContent = 'Combo ×' + mult.toFixed(1);
         // Animation neu triggern
         comboEl.style.animation = 'none';
         void comboEl.offsetWidth;
