@@ -329,7 +329,7 @@
                           statLongestTrail + '  ·  Guards down: ' + statKills +
                           '  ·  Levels cleared: ' + statLevelsCleared;
         showOverlay(gameOverEmoji + ' Game Over', highText + reason + ' Score: ' + score + '.' + closeText + statsLine,
-                    '▶ Again (' + MODES[gameMode].label + ')');
+                    'Again (' + MODES[gameMode].label + ')');
         document.getElementById('modeBtn').classList.remove('hidden');
       } else {
         gameOver = false;

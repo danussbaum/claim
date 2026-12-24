@@ -360,7 +360,7 @@ function drawPlayer(now, blinkOnGlobal, dispPx, dispPy, pcx, pcy, playerT, psylo
     if (activeIcon) {
       const bobY = Math.sin(now / 260) * R * 0.12;
       const iconY = pcy - R * 1.55 + bobY;
-      ctx.font = '700 ' + Math.floor(R * 1.1) + 'px "Space Grotesk", -apple-system, sans-serif';
+      ctx.font = '700 ' + Math.floor(R * 1.1) + 'px "Barlow", -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = ALL_ICON_COLORS[activeIcon];
@@ -382,7 +382,7 @@ function drawPlayer(now, blinkOnGlobal, dispPx, dispPy, pcx, pcy, playerT, psylo
       ctx.globalAlpha = alpha;
       ctx.translate(ex, ey);
       ctx.scale(bounce, bounce);
-      ctx.font = '700 ' + Math.floor(CELL * 0.55) + 'px "Space Grotesk", -apple-system, sans-serif';
+      ctx.font = '700 ' + Math.floor(CELL * 0.55) + 'px "Barlow", -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(em.emoji, 0, 0);
@@ -664,7 +664,7 @@ function drawGuards(now, blinkOnGlobal) {
       if (!stunned && !onBreak) continue;
       const ex = (e.prevC + (e.c - e.prevC) * guardStepT(e, now)) * CELL + CELL / 2;
       const ey = (e.prevR + (e.r - e.prevR) * guardStepT(e, now)) * CELL + CELL / 2;
-      ctx.font = Math.floor(CELL * 0.42) + 'px "Space Grotesk", -apple-system, sans-serif';
+      ctx.font = Math.floor(CELL * 0.42) + 'px "Barlow", -apple-system, sans-serif';
       if (stunned) {
         for (let k = 0; k < 3; k++) {
           const a = now / 180 + k * Math.PI * 2 / 3;
@@ -688,7 +688,7 @@ function drawGuards(now, blinkOnGlobal) {
       const pop = t < 0.1 ? 0.6 + t * 4 : 1;
       ctx.save();
       ctx.globalAlpha = t > 0.8 ? (1 - t) / 0.2 : 1;
-      ctx.font = '700 ' + Math.max(10, Math.floor(CELL * 0.42)) + 'px "Space Grotesk", -apple-system, sans-serif';
+      ctx.font = '700 ' + Math.max(10, Math.floor(CELL * 0.42)) + 'px "Barlow", -apple-system, sans-serif';
       const w = ctx.measureText(b.text).width + CELL * 0.4, h = CELL * 0.62;
       let bx = b.x * CELL + CELL / 2;
       bx = Math.max(w / 2, Math.min(COLS * CELL - w / 2, bx));

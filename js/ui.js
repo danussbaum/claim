@@ -64,6 +64,15 @@
     readyState[key] = isReady;
   }
 
+  // Symbol (und Anzahl) auf dem Gadget-Knopf, nur bei Wechsel anfassen
+  function setGadgetFace(name, count) {
+    const face = document.getElementById('gadgetFace');
+    const key = name + (count || '');
+    if (!face || face.dataset.face === key) return;
+    face.dataset.face = key;
+    face.innerHTML = iconSvg(name) + (count || '');
+  }
+
   function updateActionButtonsUI() {
     huntSyncButtons();
     if (huntActive()) { huntUpdateButtonsUI(); return; }
@@ -71,8 +80,8 @@
     const sweep = document.getElementById('gadgetSweep');
     if (el && sweep) {
       // Mit Decoy-Wuerfen zeigt der Knopf den Stein samt Anzahl und ist sofort bereit
-      const icon = decoyCharges > 0 ? '🪨' + decoyCharges : GADGETS[gadgetChoice].icon;
-      if (el.firstChild && el.firstChild.nodeType === 3 && el.firstChild.nodeValue !== icon) el.firstChild.nodeValue = icon;
+      if (decoyCharges > 0) setGadgetFace('rock', decoyCharges);
+      else setGadgetFace(gadgetChoice);
       const frac = decoyCharges > 0 ? 0 : gadgetCooldownFrac();
       sweep.style.setProperty('--cd', (frac * 100) + '%');
       el.classList.toggle('oncooldown', frac > 0);
@@ -229,7 +238,7 @@
       const b = document.createElement('button');
       b.className = 'pill';
       b.dataset.gadget = key;
-      b.textContent = GADGETS[key].icon + ' ' + GADGETS[key].label;
+      b.innerHTML = iconSvg(key) + GADGETS[key].label;
       b.addEventListener('click', () => { setGadgetChoice(key); refreshModeSelect(); });
       gadgetRow.appendChild(b);
     });
@@ -261,14 +270,7 @@
   }
 
   function updateGadgetButtonIcon() {
-    const btn = document.getElementById('btnGadget');
-    if (!btn) return;
-    btn.textContent = '';
-    btn.appendChild(document.createTextNode(GADGETS[gadgetChoice].icon));
-    const sweepEl = document.createElement('div');
-    sweepEl.className = 'gadgetSweep';
-    sweepEl.id = 'gadgetSweep';
-    btn.appendChild(sweepEl);
+    setGadgetFace(gadgetChoice);
   }
 
   function refreshModeSelect() {
@@ -321,7 +323,7 @@
     overlaySnapshot = snapshotOverlay();
     quitConfirmOpen = true;
     paused = true; // Lauf einfrieren, solange die Frage offen ist
-    showOverlay('Leave this run?', 'Level ' + level + ', score ' + score + ' - all of it is lost.', '↩ Back to menu');
+    showOverlay('Leave this run?', 'Level ' + level + ', score ' + score + ' - all of it is lost.', 'Back to menu');
     document.getElementById('quitCancelBtn').classList.remove('hidden');
   }
 
@@ -368,7 +370,7 @@
     modeSelectOpen = false;
     document.getElementById('modeSelect').classList.add('hidden');
     vsShowPanel('1 Player', 'Who do you want to be?', Object.keys(HUNT_ROLES).map(key => ({
-      label: key === 'guard' ? '👮 Guard - catch the runner' : '🏃 Runner - claim the land',
+      label: key === 'guard' ? 'Guard - catch the runner' : 'Runner - claim the land',
       primary: key === huntRole,
       onClick: () => { setHuntRole(key); openPlayMode(); }
     })).concat([{ label: 'Back', onClick: () => { vsHidePanel(); openModeSelect(); } }]), false);
@@ -413,8 +415,8 @@
     const firstTime = !tutorialDone();
     const tutBtn = document.getElementById('tutorialBtn');
     tutBtn.classList.remove('hidden');
-    tutBtn.textContent = firstTime ? '🎓 Play the tutorial first' : '🎓 Replay tutorial';
-    document.getElementById('startBtn').textContent = '▶ 1 Player';
+    tutBtn.textContent = firstTime ? 'Play the tutorial first' : 'Replay tutorial';
+    document.getElementById('startBtn').textContent = '1 Player';
     refreshModeSelect();
   }
 

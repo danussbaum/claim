@@ -87,8 +87,8 @@
     };
     vsShowPanel('2 Player', 'Versus: claim more ground than your rival. Win 3 matches with a 2-match lead. Cut their line or shoot them to send them back home.\n' +
       'Co-op: claim ' + VS_COOP_WIN_PCT + '% together against ' + VS_COOP_GUARDS + ' guards before time runs out. You share the land and ' + VS_COOP_LIVES + ' lives.', [
-      { label: '⚔️ Versus', primary: !vsCoop, onClick: () => pick(false) },
-      { label: '🤝 Co-op', primary: vsCoop, onClick: () => pick(true) },
+      { label: 'Versus', primary: !vsCoop, onClick: () => pick(false) },
+      { label: 'Co-op', primary: vsCoop, onClick: () => pick(true) },
       { label: 'Back', onClick: vsLeave },
     ], false);
     vsSetStatus('To join, scan the host\'s QR code with your camera.');
@@ -302,7 +302,7 @@
     if (over.coop) {
       vsShowPanel(over.won ? 'Team wins! 🤝🏆' : 'Team lost 💀',
         'Reason: ' + over.reason + '\nTeam ' + pct[0] + '% of ' + VS_COOP_WIN_PCT + '%  ·  Lives left ' + Math.max(0, vsState.lives || 0), [
-          { label: '🔁 Play again', primary: true, onClick: () => {
+          { label: 'Play again', primary: true, onClick: () => {
             if (vsIsHost) vsNextMatch();
             else { Net.send({ t: 'rematch' }); vsSetStatus('Waiting for host...'); }
           } }, { label: 'Leave', onClick: vsLeave }], false);
@@ -317,7 +317,7 @@
     const text = 'Reason: ' + over.reason + '\nYou ' + pct[vsMe] + '%  ·  Rival ' + pct[1 - vsMe] + '%' +
       '\n\nMatches  ' + series[vsMe] + ' : ' + series[1 - vsMe] +
       (seriesDone ? '' : '\nFirst to ' + VS_SERIES_WINS + ' wins' + (VS_SERIES_LEAD > 1 ? ' (lead by ' + VS_SERIES_LEAD + ')' : ''));
-    const buttons = [{ label: seriesDone ? '🔁 New series' : '▶ Next match', primary: true, onClick: () => {
+    const buttons = [{ label: seriesDone ? 'New series' : 'Next match', primary: true, onClick: () => {
       if (vsIsHost) vsNextMatch();
       else { Net.send({ t: 'rematch' }); vsSetStatus('Waiting for host...'); }
     } }, { label: 'Leave', onClick: vsLeave }];
@@ -342,7 +342,7 @@
         vsPanel().classList.contains('hidden');
       const prev = vsLastPanel;
       vsShowPanel('Leave this match?', 'The 2 player match ends for both players.', [
-        { label: '↩ Back to menu', primary: true, onClick: () => { vsQuitOpen = false; vsLeave(); } },
+        { label: 'Back to menu', primary: true, onClick: () => { vsQuitOpen = false; vsLeave(); } },
         { label: 'Keep playing', onClick: () => {
           vsQuitOpen = false;
           if (!vsActive) return;

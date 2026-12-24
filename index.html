@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Claim</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230d1410'/%3E%3Crect x='10' y='10' width='36' height='36' fill='%232f8f5c'/%3E%3Crect x='54' y='10' width='36' height='36' fill='%232f8f5c'/%3E%3Crect x='10' y='54' width='36' height='36' fill='%232f8f5c'/%3E%3Crect x='58' y='58' width='28' height='28' fill='%23e3574a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2316304a'/%3E%3Crect x='10' y='10' width='36' height='36' fill='%235fb58a'/%3E%3Crect x='54' y='10' width='36' height='36' fill='%235fb58a'/%3E%3Crect x='10' y='54' width='36' height='36' fill='%235fb58a'/%3E%3Crect x='58' y='58' width='28' height='28' fill='%23f0647a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0d1410">
+<meta name="theme-color" content="#16304a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,28 +18,54 @@
 <link rel="stylesheet" href="css/claim.css">
 </head>
 <body>
+<!-- Strich-Icons, Zugriff ueber iconSvg() in core.js -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 5 L19 17 H5 Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5 V19 M15.5 5 V19" stroke-width="3"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.8 C14 7.6 9.2 7.3 9.2 9.8 C9.2 12.4 15 11.4 15 14.2 C15 16.8 10 16.7 8.8 15.2 M12 5.8 V18.2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 L5 13.5 H11.5 L10 21.5 L19 10 H12.5 Z" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5 V14.5 H7.5 L12 18.5 V5.5 L7.5 9.5 Z"/><path d="M15.5 9 C17 10.6 17 13.4 15.5 15 M18.2 6.5 C21.2 9.5 21.2 14.5 18.2 17.5"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5 V14.5 H7.5 L12 18.5 V5.5 L7.5 9.5 Z"/><path d="M16 9.5 L21 14.5 M21 9.5 L16 14.5"/></symbol>
+  <symbol id="i-hook" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 6.5 V20 M4.5 13 C4.5 17.5 8 20 12 20 C16 20 19.5 17.5 19.5 13 M2.8 15 L4.5 12.5 L7 14.2 M21.2 15 L19.5 12.5 L17 14.2"/></symbol>
+  <symbol id="i-smoke" viewBox="0 0 24 24"><path d="M7 18.5 C2.5 18.5 2 13 6 12.3 C5.5 7 12 5 14 9 C17.5 7.5 20 10.5 18.7 13 C22 14 21 18.5 17.5 18.5 Z M10 13.5 C11.5 12.2 13.5 13.2 13 15"/></symbol>
+  <symbol id="i-mine" viewBox="0 0 24 24"><circle cx="12" cy="13" r="5.5"/><path d="M12 7.5 V4 M7.8 9.2 L5.4 6.8 M16.2 9.2 L18.6 6.8 M6.5 13 H3 M17.5 13 H21 M8 17 L5.8 19.4 M16 17 L18.2 19.4"/></symbol>
+  <symbol id="i-rock" viewBox="0 0 24 24"><path d="M4 17.5 L6 10 L11.5 6 L17.5 8.5 L20.5 15 L18 18.5 H6 Z M11.5 6 L12.5 11.5 L20.5 15 M12.5 11.5 L6 18"/></symbol>
+  <symbol id="i-siren" viewBox="0 0 24 24"><path d="M6.5 17 V12 C6.5 8.5 9 6.5 12 6.5 C15 6.5 17.5 8.5 17.5 12 V17 M4 20 H20 M5.5 17 H18.5 M12 3.5 V2.5 M4.5 6.5 L3.7 5.7 M19.5 6.5 L20.3 5.7"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><path d="M12 12 L18.3 5.7"/></symbol>
+</svg>
 <div id="splash">
-  <div id="splashGrid"></div>
-  <div id="splashLogo">CLAIM</div>
+  <svg id="splashPlan" viewBox="0 0 360 162" role="img" aria-label="Claim">
+    <defs><pattern id="planHatch" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M-2 14 L14 -2 M-2 2 L2 -2 M10 14 L14 10" stroke="#5fb58a" stroke-width="2"/></pattern></defs>
+    <path class="planNeighbour" d="M14 44 L-1900 -180 M196 12 L330 -1500 M346 30 L2200 -260 M332 136 L2100 560 M178 150 L60 1600 M30 128 L-1700 700 M-420 1 L-250 -1500 M-360 281 L-520 1600 M760 -34 L980 -1500 M700 224 L620 1600"/>
+    <path class="planFill" d="M14 44 L196 12 L346 30 L332 136 L178 150 L30 128 Z"/>
+    <path class="planHatch" fill="url(#planHatch)" d="M14 44 L196 12 L346 30 L332 136 L178 150 L30 128 Z"/>
+    <path class="planBorder" pathLength="1" d="M14 44 L196 12 L346 30 L332 136 L178 150 L30 128 Z"/>
+    <circle class="planStone" cx="14" cy="44" r="6" style="--at:0.00"/>
+    <circle class="planStone" cx="196" cy="12" r="6" style="--at:0.22"/>
+    <circle class="planStone" cx="346" cy="30" r="6" style="--at:0.40"/>
+    <circle class="planStone" cx="332" cy="136" r="6" style="--at:0.53"/>
+    <circle class="planStone" cx="178" cy="150" r="6" style="--at:0.72"/>
+    <circle class="planStone" cx="30" cy="128" r="6" style="--at:0.90"/>
+    <text id="splashLogo" x="183" y="117">CLAIM</text>
+  </svg>
   <div id="splashSub">Draw. Enclose. Survive.</div>
 </div>
 <div id="app">
   <div class="topbar">
-    <h1>CLAIM</h1>
+    <h1>Claim</h1>
     <div class="stats">
-      <div class="stat">AREA<span id="pct">14%</span></div>
-      <div class="stat">SCORE<span id="score">0</span><span id="comboBadge" style="display:none;"></span></div>
-      <div class="stat">LEVEL<span id="level">1</span></div>
-      <div class="stat">LIVES<span id="lives">3</span></div>
+      <div class="stat">Area<span id="pct">14%</span></div>
+      <div class="stat">Score<span id="score">0</span><span id="comboBadge" style="display:none;"></span></div>
+      <div class="stat">Level<span id="level">1</span></div>
+      <div class="stat">Lives<span id="lives">3</span></div>
     </div>
-    <button id="musicBtn" aria-label="Sound on/off">🔊</button>
+    <button id="musicBtn" aria-label="Sound on/off"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg></button>
   </div>
 
   <div class="main">
     <div id="board-wrap">
       <canvas id="board"></canvas>
       <div id="deathFlash"></div>
-      <div id="boardGrain"></div>
       <div id="levelWipe"></div>
       <div id="achievementBanner">
         <span id="achEmoji"></span>
@@ -58,7 +84,7 @@
           <div id="shopRow"></div>
         </div>
         <div id="modeSelect" class="hidden">
-          <button id="optionsToggle" type="button">⚙️ Options<span id="optionsSummary"></span></button>
+          <button id="optionsToggle" type="button">Options<span id="optionsSummary"></span></button>
           <div id="runOptions" class="hidden">
           <div class="selectLabel">Camera</div>
           <div class="pillRow" id="cameraRow"></div>
@@ -68,7 +94,7 @@
           <div class="pillRow" id="voiceRow"></div>
           <div class="selectLabel">Volume</div>
           <div id="volumeRows"></div>
-          <button id="optionsBackBtn" type="button">✓ Done</button>
+          <button id="optionsBackBtn" type="button">Done</button>
           </div>
         </div>
         <p id="overlayText" class="hidden"></p>
@@ -76,8 +102,8 @@
         <div id="overlayPops" class="hidden"></div>
         <button class="primary" id="startBtn">Next</button>
         <button id="skipBtn">Skip - Play now</button>
-        <button id="vsBtn" class="hidden">⚔️ 2 Player</button>
-        <button id="tutorialBtn" class="hidden">🎓 Play tutorial</button>
+        <button id="vsBtn" class="hidden">2 Player</button>
+        <button id="tutorialBtn" class="hidden">Play tutorial</button>
         <div id="vsPanel" class="hidden">
           <canvas id="vsQr" class="hidden"></canvas>
           <p id="vsText"></p>
@@ -97,13 +123,13 @@
   </div>
 
   <div class="controls">
-    <div class="btn pausecell" id="pauseBtn"><span id="pauseGlyph">⏸</span><div class="cashFill" id="cashFill"></div></div>
-    <div class="btn up" id="btnUp">▲</div>
-    <div class="btn info" id="infoCell"><span id="infoGlyph">⚡<span id="boosts">3</span></span><div class="boostFill" id="boostFill"></div></div>
-    <div class="btn left" id="btnLeft">◀</div>
-    <div class="btn down" id="btnDown">▼</div>
-    <div class="btn right" id="btnRight">▶</div>
-    <div class="btn gadget" id="btnGadget">🪝<div class="gadgetSweep" id="gadgetSweep"></div></div>
+    <div class="btn pausecell" id="pauseBtn"><span id="pauseGlyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></span><div class="cashFill" id="cashFill"></div></div>
+    <div class="btn up" id="btnUp"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+    <div class="btn info" id="infoCell"><span id="infoGlyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg><span id="boosts">3</span></span><div class="boostFill" id="boostFill"></div></div>
+    <div class="btn left" id="btnLeft"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+    <div class="btn down" id="btnDown"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+    <div class="btn right" id="btnRight"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+    <div class="btn gadget" id="btnGadget"><span class="gadgetFace" id="gadgetFace"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hook"/></svg></span><div class="gadgetSweep" id="gadgetSweep"></div></div>
     <div class="btn shoot" id="btnShoot">
       <svg class="crosshairIcon" viewBox="0 0 48 48" width="1em" height="1em">
         <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="2.6"/>

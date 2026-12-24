@@ -111,7 +111,7 @@ function drawGuardDeath(a, now) {
     ctx.beginPath();
     ctx.ellipse(0, 0, R * (horiz ? sq : st), R * (horiz ? st : sq), 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.font = Math.floor(CELL * 0.3) + 'px "Space Grotesk", -apple-system, sans-serif';
+    ctx.font = Math.floor(CELL * 0.3) + 'px "Barlow", -apple-system, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (let k = 0; k < 3; k++) {
       const ang = now / 150 + k * Math.PI * 2 / 3;
@@ -204,7 +204,7 @@ function drawGuardGear(e, R, faceAng, now) {
     if (now < (e.enragedUntil || 0)) {
       // Wuetend: Zornesader
       ctx.fillStyle = '#ff2a2a';
-      ctx.font = Math.floor(R * 0.9) + 'px "Space Grotesk", -apple-system, sans-serif';
+      ctx.font = Math.floor(R * 0.9) + 'px "Barlow", -apple-system, sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('💢', R * 0.7, -R * 0.9);
     }
